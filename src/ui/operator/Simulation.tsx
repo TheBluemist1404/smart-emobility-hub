@@ -239,12 +239,20 @@ export function O05Simulation({ go, now, hubId }: { go: OpGo; now: number; hubId
                       </div>
                     );
                   })}
+                  {s.recommendations.length > 0 && !s.recommendations.some((r) => r.actionable) && (
+                    <div className="li"><span className="ic" style={{ color: "var(--text-2)" }}><Icon name="info" /></span>
+                      <div className="grow small muted">
+                        <b>Nothing to apply in this result.</b>{" "}
+                        {(s.charging ?? []).filter((c) => c.surge && c.surge.keep.length === 0).map((c) => `${c.hubId}: keeping points free in this window would not serve more of the surge (${c.surge!.servedBefore} of ${c.surge!.requests} either way), because the Hub is short of charging capacity, not blocked by shared sessions. `).join("")}
+                        Alternative-Hub advice is information for the operator and is never applied as a live change (BR-SIM-01). Try a shorter surge, a wider window or another Hub to get a charging plan you can apply.
+                      </div></div>
+                  )}
                 </div>
               </section>
               <div className="row" style={{ gap: 10 }}>
                 <span className="small muted grow">Closing the result discards it; no live state changes (10c).</span>
                 <button className="btn secondary" disabled={busy} onClick={() => call("discard")}><Icon name="x" />Discard result</button>
-                <button className="btn primary" disabled={busy || !selected.length} onClick={() => call("apply", { ids: selected })}><Icon name="arrow-right" />Apply {selected.length} selected… (UC-14)</button>
+                <button className="btn primary" disabled={busy || !selected.length} onClick={() => call("apply", { ids: selected })}><Icon name="arrow-right" />{s.recommendations.some((r) => r.actionable) ? <>Apply {selected.length} selected… (UC-14)</> : "Nothing to apply"}</button>
               </div>
             </>
           )}

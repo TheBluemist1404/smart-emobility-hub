@@ -4,19 +4,20 @@
 happy path is explained orally (see "Say, don't show" at the end).
 
 **Screen:** `/stage` (student phone on the left, operator console on the right), browser full
-screen, on a display at least 1366 px wide. One person drives the mouse; each member speaks
-over the part built from the use cases they wrote (report Table 0.1).
+screen, on a display at least 1366 px wide. One presenter drives and talks the whole way, so
+there are no hand-overs. Keep one hand on the mouse and narrate while things load (the bank
+takes 2–4 s, the dock about 1 s).
 
-| Time | Speaker | Use cases | What the audience sees |
-|---|---|---|---|
-| 0:00–0:40 | Hoàng | — | Intro: what the system is, the two actors, live on Render |
-| 0:40–2:20 | Việt | UC-01, 02, 03 | Find a Hub → reserve EB-0217 → pay → ticket |
-| 2:20–3:30 | Hoàng | UC-12 | Operator blocks EB-0217 → phone switches to EB-0221 live |
-| 3:30–5:20 | Bách | UC-07, 08 | Scan → unlock → ride → return at a dock → fare paid |
-| 5:20–6:20 | Tuấn Anh | UC-06 (+04, 05 orally) | Student reports an issue → it appears on the console |
-| 6:20–8:00 | Thành | UC-09, 10, 11 | Network monitor → H02 overloaded → multi-Hub order → charging schedule |
-| 8:00–9:30 | Hoàng | UC-13, 14 | What-if on H02 → recommendations → apply → new orders appear |
-| 9:30–10:00 | Hoàng | — | Wrap-up: 94 tests, deployment, one lesson learned |
+| Time | Use cases | What the audience sees |
+|---|---|---|
+| 0:00–0:40 | — | Intro: what the system is, the two actors, live on Render |
+| 0:40–2:20 | UC-01, 02, 03 | Find a Hub → reserve EB-0217 → pay → ticket |
+| 2:20–3:30 | UC-12 | Operator blocks EB-0217 → phone switches to EB-0221 live |
+| 3:30–5:20 | UC-07, 08 | Scan → unlock → ride → return at a dock → fare paid |
+| 5:20–6:20 | UC-06 (+04, 05 orally) | Student reports an issue → it appears on the console |
+| 6:20–8:00 | UC-09, 10, 11 | Network monitor → H02 overloaded → multi-Hub order → charging schedule |
+| 8:00–9:30 | UC-13, 14 | What-if on H02 → recommendations → apply → new orders appear |
+| 9:30–10:00 | — | Wrap-up: 94 tests, deployment, one lesson learned |
 
 ---
 
@@ -36,14 +37,14 @@ over the part built from the use cases they wrote (report Table 0.1).
 
 ---
 
-## 0:00–0:40 · Intro (Hoàng)
+## 0:00–0:40 · Intro
 
 > "Smart E-Mobility Hub coordinates shared e-bikes, parking and charging across the VNU-HCM
 > campus. On the left is the student app, on the right the operator console. They share one
 > server, so anything one side does shows up on the other within a second. The demo clock
 > starts at 14:36 so the timers are predictable."
 
-## 0:40–2:20 · Find, reserve and pay (Việt — UC-01, 02, 03)
+## 0:40–2:20 · Find, reserve and pay (UC-01, 02, 03)
 
 1. Phone, **Hubs** tab: point at **H06 — Disconnected**.
    > "If a Hub stops reporting, we show it as stale and block bookings there instead of showing
@@ -55,7 +56,7 @@ over the part built from the use cases they wrote (report Table 0.1).
    > "Payment goes through the bank gateway asynchronously. Declined and timeout cases are
    > handled too. I'll mention those at the end."
 
-## 2:20–3:30 · Operator blocks the vehicle → live push (Hoàng — UC-12)
+## 2:20–3:30 · Operator blocks the vehicle → live push (UC-12)
 
 1. Console → **Incidents → New incident**: resource **EB-0217**, category *Vehicle failure*,
    description "brake check" → **Create incident**.
@@ -65,7 +66,7 @@ over the part built from the use cases they wrote (report Table 0.1).
    **EB-0221** with the same deadline.
    > "No refresh. The server pushed this to the student the moment the operator blocked the bike."
 
-## 3:30–5:20 · Pick up, ride, return (Bách — UC-07, 08)
+## 3:30–5:20 · Pick up, ride, return (UC-07, 08)
 
 1. Phone, on the ticket: **I'm at the Hub — scan to pick up** → **Scan EB-0221**.
 2. Inspection screen → **Unlock & Start Trip** → the dock opens about 1 s later and the trip
@@ -77,7 +78,7 @@ over the part built from the use cases they wrote (report Table 0.1).
 5. Tap a vacant dock, e.g. **D-01** → the trip closes, the fare is charged → the receipt shows
    **Paid**, with the ride time and the unlock fee.
 
-## 5:20–6:20 · Report an issue (Tuấn Anh — UC-06; UC-04, 05 orally)
+## 5:20–6:20 · Report an issue (UC-06; UC-04, 05 orally)
 
 1. Phone, **Report** tab: category *vehicle failure*, resource a vehicle at H01, description
    "flat tyre" → **Send report** → **IR-…** linked to an incident.
@@ -87,7 +88,7 @@ over the part built from the use cases they wrote (report Table 0.1).
    > saw: choose a time window, the system holds a space or a charging slot, then the bank
    > confirms."
 
-## 6:20–8:00 · Monitor, redistribute, smart charging (Thành — UC-09, 10, 11)
+## 6:20–8:00 · Monitor, redistribute, smart charging (UC-09, 10, 11)
 
 1. Console → **Network monitor**: the KPI row, the H06 *Disconnected* banner, and the H02/H04
    low-battery banners.
@@ -101,7 +102,7 @@ over the part built from the use cases they wrote (report Table 0.1).
    > "Each session counts its charger's full rating, either 7 or 22 kW. The Hub limit is 76 % of
    > its installed power, so the scheduler never plans a slot over the line."
 
-## 8:00–9:30 · What-if and apply (Hoàng — UC-13, 14)
+## 8:00–9:30 · What-if and apply (UC-13, 14)
 
 1. Network monitor → **H02** panel → **Run What-if Simulation**. Point at the violet banner:
    **"SIMULATION — results do not change live data."**
@@ -113,7 +114,7 @@ over the part built from the use cases they wrote (report Table 0.1).
    > "The simulation runs on a copy. Only Apply touches live data, and it rechecks first, because
    > the world may have changed since the simulation."
 
-## 9:30–10:00 · Wrap-up (Hoàng)
+## 9:30–10:00 · Wrap-up
 
 > "The MVP is TypeScript with Express and WebSocket on the back end and React on the front end.
 > It holds data in memory, with no database, as the brief allows. We have 94 automated tests
@@ -144,7 +145,18 @@ over the part built from the use cases they wrote (report Table 0.1).
 | Payment stays "Processing" | Demo tools → Bank: check it is at **Success**; press **Back to normal**. |
 | Phone didn't update after the block | Wait 1–2 s; if still stale, tap the Hubs tab and back. Then say it out loud and continue. |
 | Lost track of the state | **Reset demo** and skip to the next section; each section can also be shown from a fresh reset. |
-| Running over time | Cut **Smart charging** (step 4 of Thành's part) first, then the order creation; keep the what-if. |
+| Running over time | Cut **Smart charging** (step 4 of the UC-09–11 part) first, then the order creation; keep the what-if. |
+
+## Solo presenter tips
+
+- Say the use-case ID as each section starts ("this is UC-07, Pick Up Vehicle") so the graders
+  can map what they see to the report.
+- Mention once, in the intro or wrap-up, that the use cases were specified by the whole group
+  (report Table 0.1) and the MVP implements them.
+- Open the Demo tools drawer only twice: for **+15 min** in the ride, and if something needs
+  **Back to normal**. Close it straight after.
+- Silence while a screen loads feels long. Have a sentence ready for the bank wait (2–4 s) and
+  the unlock (about 1 s).
 
 ## Rehearse once
 
